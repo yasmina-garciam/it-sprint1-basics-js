@@ -71,6 +71,7 @@ test("02_arrow-4: pot fer que les cadenes de filtres d'arrays siguin més maneja
   // El següent codi funciona correctament amb funcions tradicionals i el test ja passa.
   // Refactoritza totes les funcions utilitzant funcions fletxa per fer el codi més concís i llegible, assegurant-te que el test segueix passant.
 
+  /*   
   const shoppingList = data
     .filter(function (d) {
       return d.type != "Widget";
@@ -84,6 +85,17 @@ test("02_arrow-4: pot fer que les cadenes de filtres d'arrays siguin més maneja
     .map(function (d) {
       return d.name;
     }); // Extreu només el nom de cada element
+  */
+
+  const shoppingList = data
+    .filter((d) => d.type != "Widget")
+    // Elimina els Widgets
+    .filter((d) => d.price < 5)
+    // Troba només els elements restants amb preu < 5
+    .sort((a, b) => a.qty - b.qty)
+    // Ordena per quantitat, ascendent
+    .map((d) => d.name);
+  // Extreu només el nom de cada element
 
   expect(shoppingList.shift()).toBe("Bacon");
   expect(shoppingList.shift()).toBe("JT Best Hits");
