@@ -63,9 +63,10 @@ test("04_destructure-5: can alias destructured variables", () => {
 test("04_destructure-6: can destructure nested variables", () => {
   // Utilitzant desestructuració, crida `getAddress()` i crea les variables `lat` i `long`.
 
-  const address = getAddress(); // ++
-  const lat = address.coords.lat; // ++
-  const long = address.coords.long; // ++ hasta aquí todo da ok
+  const {
+    coords: { lat: lat },
+    coords: { long: long },
+  } = getAddress();
 
   expect(lat).toBe(40.776608);
   expect(long).toBe(-111.920485);
