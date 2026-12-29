@@ -58,6 +58,8 @@ test("03_new-apis-5: should be easy to copy properties from one object to anothe
   //Combina les fonts dins d'un nou objecte utilitzant Object.assign.
   //Tingues en compte que Object.assign fa una còpia superficial (shallow copy), així que les propietats internes seran sobrescrites, no fusionades.
 
+  let result = Object.assign(target, source1, source2, source3);
+
   expect(result).toEqual({
     a: {
       b: "c",
