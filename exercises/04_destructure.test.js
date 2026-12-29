@@ -75,9 +75,7 @@ test("04_destructure-6: can destructure nested variables", () => {
 
 test("04_destructure-7: can be used to pull apart arrays", () => {
   // Crida a getNumbers i extreu el primer valor com `one` i el segon com `two`.
-  const number = getNumbers(); // ++
-  const one = number[0]; // ?? ++
-  const two = number[1]; // ?? ++ fijo que va, si me da ok el test!
+  const [one, two] = getNumbers();
 
   expect(one).toBe(1);
   expect(two).toBe(2);
@@ -85,9 +83,7 @@ test("04_destructure-7: can be used to pull apart arrays", () => {
 
 test("04_destructure-8: can skip indexes in arrays", () => {
   // Crida a getNumbers i extreu el primer valor com `one` i el tercer com `three`.
-  const number = getNumbers(); // ++
-  const one = number[0]; // ?? ++
-  const three = number[2]; // ?? ++ fijo que va
+  const [one, , three] = getNumbers();
 
   expect(one).toBe(1);
   expect(three).toBe(3);
