@@ -92,10 +92,7 @@ test("04_destructure-8: can skip indexes in arrays", () => {
 
 test("04_destructure-9: can reach nested arrays", () => {
   // Crida a getNestedNumbers i extreu el primer valor com `one`, el 3 com `three` i el 6 com `six`.
-  const number = getNestedNumbers(); // ++
-  const one = number[0]; // ?? ++
-  const three = number[(0)[0]]; // ?? ++
-  const six = number[(0)[(0)[1]]]; // ?? ++ este ya no se
+  const [one, , [three, , [, six]]] = getNestedNumbers();
 
   expect(one).toBe(1);
   expect(three).toBe(3);
