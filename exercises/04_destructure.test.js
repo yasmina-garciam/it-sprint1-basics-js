@@ -16,7 +16,7 @@ const getNestedNumbers = () => [1, 2, [3, 4, [5, 6]]];
 
 test("04_destructure-1: can be used to pull apart objects", () => {
   // Utilitzant desestructuració, crida `getAddress()` per crear variables per 'city', 'state' i 'zip'.
-  const address = getAddress(); // aquí le he quitado los comentarios
+  const address = getAddress();
   const { city, state, zip } = address;
 
   expect(city).toBe("Salt Lake City");
@@ -34,11 +34,7 @@ test("04_destructure-2: sets missing values to undefined", () => {
 
 test("04_destructure-3: can be used to pull apart objects", () => {
   // Utilitzant desestructuració, crida `getAddress()` i crea les variables 'city', 'state' i 'zip'.
-  // ?? Es lo mismo
-  const address = getAddress(); // aquí le he quitado los comentarios
-  const city = address.city; // LO mismo
-  const state = address.state; // Lo mismo
-  const zip = address.zip; // LO mismo
+  const { city, state, zip } = getAddress();
 
   expect(city).toBe("Salt Lake City");
   expect(state).toBe("UT");
@@ -48,9 +44,7 @@ test("04_destructure-3: can be used to pull apart objects", () => {
 test("04_destructure-4: sets missing values to undefined", () => {
   // Utilitzant desestructuració, intenta extreure una propietat anomenada `address` de l'objecte retornat per `getAddress()`.
   // Com que aquesta propietat no existeix, el seu valor serà `undefined`.
-  // ?? Es lo mismo
-  const getAdress = getAddress(); // ++ verificar si está ok
-  const address = getAdress.adress; // ++ verificar si está ok
+
   expect(address).toBeUndefined();
 });
 
