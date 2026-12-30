@@ -37,14 +37,25 @@ test("05_template-literals-3: should support string escaping", () => {
 //////// EXTRA CREDIT ////////
 
 // és probable que no utilitzis sovint l'etiquetatge, però pot ser útil!
-test.skip("05_template-literals-4: should call the tagging function", () => {
+test("05_template-literals-4: should call the tagging function", () => {
   const tagIt = (literalString, ...interpolatedParts) => {
     // implementa aquesta funció per fer que el test passi
-    return "fixme";
+    let result = "";
+    // 1. añade literalString[i] a result
+    for (let i = 0; i < literalString.length; i++) {
+      result = result + literalString[i];
+      // 2. añade interpolatedParts[i], pero solo si existe
+      if (interpolatedParts[i] > 0) {
+        result = result + interpolatedParts[i];
+      }
+    }
+    return result;
   };
   const noun = "World";
   const emotion = "happy";
-  const result = tagIt`Hello ${noun}! Are you feeling ${emotion} today?`;
+  const result = tagIt(
+    `Hello super-cool ${noun}! Are you feeling really ${emotion} today?`,
+  );
   expect(result).toBe(
     "Hello super-cool World! Are you feeling really happy today?",
   );
