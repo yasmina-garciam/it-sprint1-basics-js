@@ -28,7 +28,12 @@ test("16_es2017-1: String.prototype.padStart saves us from left-pad-gate", () =>
 
 test("16_es2017-2: String.prototype.padEnd (and padStart) can be given a string to pad with", () => {
   const originalString = "Stronger Together";
+  const addString = "-123-123-1";
   // crida a padEnd en aquesta cadena per fer que el test passi
+  const result = originalString.padEnd(
+    originalString.length + addString.length,
+    addString,
+  );
   expect(result).toBe("Stronger Together-123-123-1");
 });
 
