@@ -1,34 +1,41 @@
-test('13_weakmap-1: has a WeakMap method', () => {
-  const key = {name: 'Aaron'}
-  const value = {twitter: '@js_dev', gplus: '+AaronFrost'}
+test("13_weakmap-1: has a WeakMap method", () => {
+  const key = { name: "Aaron" };
+  const value = { twitter: "@js_dev", gplus: "+AaronFrost" };
   // Crea un nou WeakMap anomenat 'myMap'
   // Afegeix una nova entrada. Utilitza key com a clau i value com a valor
-  expect(myMap.has(key)).toBe(true)
-})
+  const myMap = new WeakMap();
+  myMap.set(key, value);
 
-test('13_weakmap-2: should enable private members in classes', () => {
+  expect(myMap.has(key)).toBe(true);
+});
+
+test("13_weakmap-2: should enable privados members in classes", () => {
   // Si arribes fins aquí, escriu una classe amb variables membres privades utilitzant WeakMaps
+  const privados = new WeakMap();
+
   class Person {
     constructor(name, age) {
-      this._name = name
-      this._age = age
+      // this._name = name;
+      // this._age = age;
+      privados.set(this, { name, age });
     }
 
     getName() {
-      return this._name
+      // return this._name;
+      return privados.get(this).name;
     }
 
     getAge() {
-      return this._age
+      return privados.get(this).age;
     }
   }
 
-  const person = new Person('Kent C. Dodds', 26)
-  expect(person._name).toBeUndefined()
-  expect(person.getName()).toBe('Kent C. Dodds')
-  expect(person._age).toBeUndefined()
-  expect(person.getAge()).toBe(26)
-})
+  const person = new Person("Kent C. Dodds", 26);
+  expect(person._name).toBeUndefined();
+  expect(person.getName()).toBe("Kent C. Dodds");
+  expect(person._age).toBeUndefined();
+  expect(person.getAge()).toBe(26);
+});
 ////////////////////////////////
 
 //////// EXTRA CREDIT ////////
