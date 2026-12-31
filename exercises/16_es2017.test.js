@@ -113,7 +113,7 @@ test("16_es2017-5: Trailing commas in function parameter lists and calls help us
     function foo(
       a,
       b,
-      c
+      c,
     ) {
       log(a, b, c)
     }
@@ -121,19 +121,19 @@ test("16_es2017-5: Trailing commas in function parameter lists and calls help us
     foo(
       1,
       2,
-      3
+      3,
     )
 
     function bar(
       a,
       b,
-      ...rest,
+      ...rest
     ) {
       log(a, b, ...rest)
     }
     bar(
       1, 2, 3,
-      4, 5, 6
+      4, 5, 6,
     )
 
     function log() {
